@@ -3,29 +3,32 @@
 
 int main(){
 	//declaration des variables et les tableaux
-		int i,j,nombreOperation,cmp=0;
+		int i,j,nombreOperation,cmp=0,cmpHistorique=0;
 	    int prix,quantite,nombreLivres,nouvelleQuantite;
 		char titreRechercher[]= "";
 		char auteur[100],TableTitre[100][20],TableAuteur[100][20],titre[100];
-	    int TablePrix[100];
-		int TableQuantite[100];
+		char TableTitreHistorique[100][20],TableAuteurHistorique[100][20];
+	    int TablePrix[100],TableQuantite[100];
+	    int TablePrixHistorique[100],TableQuantiteHistorique[100];
 		int repeter ;
 		
 		//utiliser do while pour repeter le menu pour chaque operation 
 	    do{
 	    	// Menu
-		    printf("Menu : \n ");
+		    printf("Menu : \n");
 		    printf(" 1-Pour ajouter un Livre \n");
 		    printf(" 2-Pour afficher tous les Livres \n");
 		    printf(" 3-Pour mise a jour la quantite d`un livre \n");
 		    printf(" 4-Pour supprimer un livre \n");
 		    printf(" 5-Pour afficher le total de tous les livres\n");
+		    printf(" 6-Pour afficher tous les livres supprimer\n");
 		    printf(" Entrez votre numero pour votre operation : ");
 		    scanf("%d",&nombreOperation);
 		    //switch pour les operation qui a choisi par l utilisateur 
 		    switch(nombreOperation){
 		    	// case 1 pour ajouter les livres
 		    	case 1:
+		    		
 		    		printf("Donner le titre de Livre :");
 		    		scanf("%s:", &TableTitre[cmp]);
 		    		
@@ -60,10 +63,10 @@ int main(){
 					scanf("%d",&nouvelleQuantite);
 					
 					for(i = 0;i < cmp;i++ ){ 
-						printf("le mot que tu entrer %s :\n",titreRechercher);
 						if (strcmp(titreRechercher,TableTitre[i])==0){
 							TableQuantite[i] = nouvelleQuantite;
 							printf("mise quantite de %s avec success :",titreRechercher);
+							break;
 						}
 					}
 					
@@ -76,11 +79,19 @@ int main(){
 					
 					for(i = 0;i < cmp;i++ ){ 
 						if (strcmp(titreRechercher,TableTitre[i])==0){
+							// ajouter dans historique tables
+							strcpy(TableTitreHistorique[cmpHistorique],TableTitre[i]); 
+							strcpy(TableAuteurHistorique[cmpHistorique],TableTitre[i]); 
+							TablePrixHistorique[cmpHistorique ]= TablePrix[i];
+							TableQuantite[cmpHistorique] = TableQuantite[i];
+							cmpHistorique += 1;
+							
 							for(j =  i;j < cmp;j++ ){ 
 								strcpy(TableTitre[j],TableTitre[j+1]);
 								strcpy(TableAuteur[j] ,TableAuteur[j+1]);
 								TablePrix[j] = TablePrix[j+1];
 								TableQuantite[j] = TableQuantite[j+1];
+								
 								printf("le livre  %s est supprimer avec success :",titreRechercher);
 							}
 							// decrasser le tableaux 
@@ -93,9 +104,16 @@ int main(){
 					
 					printf("le nombre total des livres c est %d",cmp);
 					break;
+				
+				//case 6 pour afficher tous les histoque  pour des  livre  livre supprimer  
+			    case 6:
+			    	
+			    	for(i = 0;i < cmpHistorique;i++ ){ 
+						printf("Le Livre %d Titre :%s , Auteur :%s , Prix :%d , Qunatite :%d \n",i+1,TableTitreHistorique[i],TableAuteurHistorique[i],TablePrixHistorique[i],TableQuantiteHistorique[i]);
+					}
+					break;
 					
 			    default :
-			    	
 			    	printf("please entrer un nombre exist dans menu ");
 			    	break;
 			    	
